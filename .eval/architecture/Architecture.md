@@ -1,19 +1,19 @@
 # Architecture
 
-Gym Shop consists of a Next.js storefront and developer tooling. The storefront serves shopping, account, and support-chat experiences, while the scripts module provides API smoke testing and a mock Anthropic streaming server for chatbot development. The chatbot is an AI touchpoint in both the storefront and its supporting test tooling; the backend provider and tool-execution implementation are not specified.
+Gym Shop is organized around a Next.js storefront and API gateway, with utility scripts for local AI-chat simulation and API smoke testing. The web app serves customer-facing shopping and account experiences, manages authentication and cart state, and proxies API traffic to the upstream C# API. The scripts support development and validation, including a mock Anthropic Messages API and end-to-end checks. Both modules have AI-related touchpoints.
 
 ## Modules
 
 | module | summary | AI |
 | --- | --- | --- |
-| `apps/web` | Next.js storefront with catalog, cart, accounts, API proxying, and an SSE-based AI support chat widget. | [AI] |
-| `scripts` | Developer CLI tooling for backend smoke tests and a mock Anthropic Messages API server with streaming and tool-call support. | [AI] |
+| `apps/web` | Next.js storefront and API gateway for catalog browsing, cart and checkout, account management, authentication, and streamed AI chat support. | [AI] |
+| `scripts` | Local-development and CI utilities, including an Anthropic Messages SSE/tool-calling mock and an end-to-end API smoke-test suite. | [AI] |
 
 ## Module dependencies
 
 ```mermaid
 graph LR
-  m1["scripts"] --> m0["apps/web"]
+  m0["(no edges)"]
 ```
 
 _`[AI]` marks modules with AI/LLM touchpoints (prompt files, model API calls, agent logic)._

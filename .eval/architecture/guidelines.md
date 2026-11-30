@@ -2,9 +2,9 @@
 
 Conventions backed by **≥2** real, verbatim code examples. Anything with fewer is omitted below.
 
-## Mark request-dependent API route handlers as force-dynamic.
+## Implement Next.js API endpoints as route handlers that export the relevant HTTP method; mark handlers dynamic where request-time behavior is required.
 
-- `apps/web/app/api/[...path]/route.ts`:
+- `apps/web/app/api/auth/login/route.ts`:
 
   ```
   export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ Conventions backed by **≥2** real, verbatim code examples. Anything with fewer
 - `apps/web/app/api/auth/login/route.ts`:
 
   ```
-  export const dynamic = "force-dynamic";
+  export function POST(request: Request) {
   ```
 
 - `apps/web/app/api/auth/logout/route.ts`:
@@ -22,31 +22,25 @@ Conventions backed by **≥2** real, verbatim code examples. Anything with fewer
   export const dynamic = "force-dynamic";
   ```
 
+- `apps/web/app/api/auth/logout/route.ts`:
+
+  ```
+  export function POST() {
+  ```
+
 - `apps/web/app/api/auth/me/route.ts`:
 
   ```
   export const dynamic = "force-dynamic";
   ```
 
-- `apps/web/app/api/auth/register/route.ts`:
+- `apps/web/app/api/auth/me/route.ts`:
 
   ```
-  export const dynamic = "force-dynamic";
+  export async function GET() {
   ```
 
-## Represent App Router screens with default-exported page components.
-
-- `apps/web/app/account/page.tsx`:
-
-  ```
-  export default function AccountPage() {
-  ```
-
-- `apps/web/app/cart/page.tsx`:
-
-  ```
-  export default function CartPage() {
-  ```
+## Keep server-rendered pages responsible for loading page data, and use asynchronous fetching when assembling data for the rendered view.
 
 - `apps/web/app/page.tsx`:
 
@@ -54,16 +48,34 @@ Conventions backed by **≥2** real, verbatim code examples. Anything with fewer
   export default async function HomePage() {
   ```
 
-## Use the shared useAuth hook in UI that needs authentication state.
-
-- `apps/web/app/cart/page.tsx`:
+- `apps/web/app/page.tsx`:
 
   ```
-  const { user, loading: authLoading } = useAuth();
+  const [featured, categories] = await Promise.all([
   ```
 
-- `apps/web/components/site-header.tsx`:
+- `apps/web/app/products/[slug]/page.tsx`:
 
   ```
-  const { user, loading } = useAuth();
+  async function getProduct(slug: string): Promise<ProductDetail | null> {
+  ```
+
+- `apps/web/app/products/[slug]/page.tsx`:
+
+  ```
+  const res = await fetch(`${API_URL}/api/products/${encodeURIComponent(slug)}`, { cache: "no-store" });
+  ```
+
+## Build reusable UI features as focused components that receive their required data through typed props.
+
+- `apps/web/components/add-to-cart.tsx`:
+
+  ```
+  export function AddToCart({ product }: { product: ProductDetail }) {
+  ```
+
+- `apps/web/components/product-card.tsx`:
+
+  ```
+  export function ProductCard({ product }: { product: ProductSummary }) {
   ```
