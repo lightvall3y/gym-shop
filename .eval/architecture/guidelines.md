@@ -2,9 +2,9 @@
 
 Conventions backed by **≥2** real, verbatim code examples. Anything with fewer is omitted below.
 
-## Implement Next.js API endpoints as route handlers that export the relevant HTTP method; mark handlers dynamic where request-time behavior is required.
+## Mark API route handlers that should not be statically rendered as dynamic.
 
-- `apps/web/app/api/auth/login/route.ts`:
+- `apps/web/app/api/[...path]/route.ts`:
 
   ```
   export const dynamic = "force-dynamic";
@@ -13,13 +13,33 @@ Conventions backed by **≥2** real, verbatim code examples. Anything with fewer
 - `apps/web/app/api/auth/login/route.ts`:
 
   ```
-  export function POST(request: Request) {
+  export const dynamic = "force-dynamic";
   ```
 
 - `apps/web/app/api/auth/logout/route.ts`:
 
   ```
   export const dynamic = "force-dynamic";
+  ```
+
+- `apps/web/app/api/auth/me/route.ts`:
+
+  ```
+  export const dynamic = "force-dynamic";
+  ```
+
+- `apps/web/app/api/auth/register/route.ts`:
+
+  ```
+  export const dynamic = "force-dynamic";
+  ```
+
+## Expose API operations through route handlers with explicit HTTP-method exports, matching the operation’s intent.
+
+- `apps/web/app/api/auth/login/route.ts`:
+
+  ```
+  export function POST(request: Request) {
   ```
 
 - `apps/web/app/api/auth/logout/route.ts`:
@@ -31,51 +51,59 @@ Conventions backed by **≥2** real, verbatim code examples. Anything with fewer
 - `apps/web/app/api/auth/me/route.ts`:
 
   ```
-  export const dynamic = "force-dynamic";
-  ```
-
-- `apps/web/app/api/auth/me/route.ts`:
-
-  ```
   export async function GET() {
   ```
 
-## Keep server-rendered pages responsible for loading page data, and use asynchronous fetching when assembling data for the rendered view.
-
-- `apps/web/app/page.tsx`:
+- `apps/web/app/api/auth/register/route.ts`:
 
   ```
-  export default async function HomePage() {
+  export function POST(request: Request) {
   ```
 
-- `apps/web/app/page.tsx`:
+## Use explicit TypeScript types for shared context shapes and structured chat messages or events.
+
+- `apps/web/components/auth-provider.tsx`:
 
   ```
-  const [featured, categories] = await Promise.all([
+  type AuthContext = {
   ```
 
-- `apps/web/app/products/[slug]/page.tsx`:
+- `apps/web/components/chat-widget.tsx`:
 
   ```
-  async function getProduct(slug: string): Promise<ProductDetail | null> {
+  type Msg = { id: number; role: "user" | "assistant"; text: string; failed?: boolean };
   ```
 
-- `apps/web/app/products/[slug]/page.tsx`:
+- `apps/web/components/chat-widget.tsx`:
 
   ```
-  const res = await fetch(`${API_URL}/api/products/${encodeURIComponent(slug)}`, { cache: "no-store" });
+  type ChatEvent = { type: "session" | "text" | "tool" | "error" | "done"; text?: string; sessionId?: string };
   ```
 
-## Build reusable UI features as focused components that receive their required data through typed props.
+## Keep cart persistence keys and quantity limits in named constants rather than scattering those values through cart logic.
 
-- `apps/web/components/add-to-cart.tsx`:
-
-  ```
-  export function AddToCart({ product }: { product: ProductDetail }) {
-  ```
-
-- `apps/web/components/product-card.tsx`:
+- `apps/web/components/cart-provider.tsx`:
 
   ```
-  export function ProductCard({ product }: { product: ProductSummary }) {
+  const LS_KEY = "gs_cart";
+  ```
+
+- `apps/web/components/cart-provider.tsx`:
+
+  ```
+  const MAX_PER_LINE = 10;
+  ```
+
+## Read both the authenticated user and the authentication loading state in UI that depends on session status.
+
+- `apps/web/app/cart/page.tsx`:
+
+  ```
+  const { user, loading: authLoading } = useAuth();
+  ```
+
+- `apps/web/components/site-header.tsx`:
+
+  ```
+  const { user, loading } = useAuth();
   ```

@@ -114,16 +114,16 @@ none: a new component gets its own on Eva's next scan.
 | `apps/web/components/site-header::SiteHeader.link-4` | apps/web/components/site-header.tsx | `apps/web/components/site-header::SiteHeader` | <Link> component. href "/account". |
 | `apps/web/components/site-header::SiteHeader.link-5` | apps/web/components/site-header.tsx | `apps/web/components/site-header::SiteHeader` | <Link> component. href "/cart", labelled "Cart". |
 
-## The code on the way to the AI: endpoint handlers and functions that call a model (3)
-
-| identifier | file | description |
-| --- | --- | --- |
-| `apps/web/app/api/auth/login/route::POST` | apps/web/app/api/auth/login/route.ts | Exported Function 'POST'. Params: request. |
-| `apps/web/app/api/auth/me/route::GET` | apps/web/app/api/auth/me/route.ts | Exported Function 'GET'. |
-| `apps/web/app/api/auth/register/route::POST` | apps/web/app/api/auth/register/route.ts | Exported Function 'POST'. Params: request. |
-
 ## Instructions sent to a model (1)
 
 | identifier | file | description |
 | --- | --- | --- |
 | `apps/web/components/chat-widget::TOOL_LABELS.get_return_policy` | apps/web/components/chat-widget.tsx | Prompt / instruction constant 'TOOL_LABELS.get_return_policy' (27 chars). |
+
+## other (3)
+
+| identifier | file | description |
+| --- | --- | --- |
+| `apps/web/app/api/auth/login/route::POST` | apps/web/app/api/auth/login/route.ts | Identifier kept from an earlier scan; no unit is declared directly below it now. |
+| `apps/web/app/api/auth/me/route::GET` | apps/web/app/api/auth/me/route.ts | Identifier kept from an earlier scan; no unit is declared directly below it now. |
+| `apps/web/app/api/auth/register/route::POST` | apps/web/app/api/auth/register/route.ts | Identifier kept from an earlier scan; no unit is declared directly below it now. |
