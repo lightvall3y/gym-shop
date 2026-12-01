@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ChatWidget />
           </CartProvider>
         </AuthProvider>
-        <script src="https://dev.runeva.ai/eval-bot.js" data-eval-key="evalpk_H4h6CQDfUtP3Kfof41OJiUw3K8mGFO1S" data-eval-endpoint="https://dev.runeva.ai" defer></script>
+        <script src="https://dev.runeva.ai/eval-bot.js" data-eval-key="evalpk_SyXlyLkM8K2_tsg3XuqtQ8Pd6X6ydX6Y" data-eval-endpoint="https://dev.runeva.ai" defer></script>
       </body>
     </html>
   );

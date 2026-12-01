@@ -20,8 +20,8 @@ place it is made by searching the code for its ids, which move with the code whe
 
 - 17 components, e.g. `// @uxid apps/web/app/account/page::AccountContent`
 - 82 interactive elements, inside their opening tag, e.g. `<button /* @uxid apps/web/app/account/page::AuthForms.button */ ...>`
-- 3 endpoint handlers and functions that call a model, e.g. `// @uxid apps/web/app/api/auth/login/route::POST`
 - 1 instructions sent to a model, e.g. `// @uxid apps/web/components/chat-widget::TOOL_LABELS.get_return_policy`
+- 3 more, of other kinds
 
 Every id, by kind: .eval/identifiers.md. Never edit, remove or copy an
 id: they are additive and permanent, and a new part gets its own on Eva's next scan.

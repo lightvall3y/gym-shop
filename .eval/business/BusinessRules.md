@@ -4,38 +4,38 @@ _Each rule is sourced verbatim, marked verifiable (yes/no), and linked to the co
 
 ### Rule 1
 
-The support chatbot answers questions about products, stock, and return policies; it answers order questions only for logged-in users.
+Shoppers must be logged in to look up their own orders.
 
 - **Verifiable:** ✅ yes
 - **Sources:**
-  - `About_the_organisation.md`: "Its AI support chatbot answers questions about products, stock, return policies, and— for logged-in users— their orders."
-- **Components:**
-  - `apps/web/components/chat-widget::TOOL_LABELS.get_return_policy`, matched on name "return" in TOOL_LABELS.get_return_policy
+  - `About_the_organisation.md`: "Its support chatbot helps shoppers search for products, check stock and return policies, and—when they are logged in—look up their own orders."
+- **Components:** _no linked components_
 
 ### Rule 2
 
-The shopping experience does not use real payments, emails, or shipping.
+Purchases in Gym Shop are not real.
 
-- **Verifiable:** ✅ yes
+- **Verifiable:** ❌ no
 - **Sources:**
-  - `About_the_organisation.md`: "It lets evaluators test a realistic shopping experience without real payments, emails, or shipping."
+  - `About_the_organisation.md`: "It is built as a test target for Eva; purchases are not real."
 - **Components:** _no linked components_
 
 ## Coverage
 
-- **Statements linked to code:** 2 of 4 · rule: 1/2 · usp: 1/2
-- **Artifacts reached from the business:** 1 of 73 linkable artifacts in the scan
+- **Statements linked to code:** 1 of 3 · rule: 0/2 · usp: 1/1
+- **Artifacts reached from the business:** 1 of 155 linkable artifacts in the scan
 - **How the links were made:** candidates from names, paths, routes and endpoints in your own code, confirmed by the model.
 
 ### Reach by area
 
-- Web: 1 of 64
+- Gym Shop.Api: 1 of 82
+- Web: 0 of 64
 - Scripts: 0 of 9
 
 ### Linked to nothing (2)
 
-- **usp** Realistic shopping without real-world transactions: 1 candidate(s) were offered and the model confirmed none of them.
-- **rule** The shopping experience does not use real payments, emails, or shipping.: No artifact mentions any of: doe, email, evaluator, experience, let, payment, real, realistic, shipp, shopp, test.
+- **rule** Shoppers must be logged in to look up their own orders.: 2 candidate(s) were offered and the model confirmed none of them.
+- **rule** Purchases in Gym Shop are not real.: This rule says of itself that no machine can check it, so no code implements it and anything the words matched would be a coincidence. Mark it verifiable to have it searched for.
 
 ## Gaps
 

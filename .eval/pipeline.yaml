@@ -1,7 +1,7 @@
 stack: node
 packageManager: pnpm
-commit: b9d6a42ee1e6f5816d6971a74083a8de49e528d3
-verifiedAt: 2026-11-30T14:56:56.759Z
+commit: ce33969eff8fffd528259e0f85f6f160e03e49bb
+verifiedAt: 2026-12-01T11:30:38.149Z
 commands:
   install: corepack pnpm@9.15.9 install --frozen-lockfile
   build: corepack pnpm@9.15.9 run build
