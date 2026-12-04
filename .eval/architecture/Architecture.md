@@ -1,14 +1,14 @@
 # Architecture
 
-Gym Shop is split into a customer-facing Next.js frontend, an ASP.NET Core API and AI support backend, and scripts for local development and integration testing. The frontend proxies API traffic and presents streamed chat responses; the backend owns commerce, authentication, persistence, and chatbot tool execution; scripts exercise the API and provide a deterministic mock of the Anthropic streaming interface.
+Gym Shop is a web storefront backed by an ASP.NET Core API. The Next.js frontend provides browsing, cart and authentication flows, checkout and order history, and an AI support chat; its API routes proxy requests to the backend and manage authentication cookies. The backend handles business logic, PostgreSQL persistence, admin and defect-flag controls, and chatbot streaming with tool execution. Standalone Node.js scripts provide API smoke tests and a mock Anthropic Messages API for local or test chatbot runs.
 
 ## Modules
 
 | module | summary | AI |
 | --- | --- | --- |
-| `apps/web` | Next.js storefront for browsing, cart and checkout, authentication, order management, and streamed Gia chat; also proxies browser API requests. | [AI] |
-| `backend/src` | ASP.NET Core REST API with PostgreSQL persistence for store operations and an Anthropic-backed, tool-using support chatbot. | [AI] |
-| `scripts` | Local development and testing utilities, including a mock Anthropic streaming server and an end-to-end API smoke test. | [AI] |
+| `apps/web` | Next.js storefront, client state providers, API proxy and authentication routes, and streaming AI chat UI. | [AI] |
+| `backend/src` | ASP.NET Core API for authentication, catalog, carts, orders, PostgreSQL persistence, admin controls, and AI chat. | [AI] |
+| `scripts` | Node.js utilities for end-to-end API smoke testing and mocking the Anthropic Messages API. | [AI] |
 
 ## Module dependencies
 
